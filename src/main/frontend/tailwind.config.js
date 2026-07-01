@@ -2,7 +2,10 @@
 const defaultTheme = require('tailwindcss/defaultTheme');
 
 module.exports = {
-  content: ['../resources/templates/**/*.{html,js}'],
+  content: [
+    '../resources/templates/**/*.html',
+    '../resources/static/*.js',
+  ],
   theme: {
     extend: {
       fontFamily: {

@@ -12,7 +12,7 @@ public class RateLimitConfig {
         FilterRegistrationBean<RateLimitingFilter> registration = new FilterRegistrationBean<>();
         registration.setFilter(new RateLimitingFilter());
 
-        registration.addUrlPatterns("/*");
+        registration.addUrlPatterns("/", "/sendMail", "/other");
 
         registration.setOrder(1);
 
