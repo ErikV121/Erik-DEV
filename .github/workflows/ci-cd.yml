@@ -22,4 +22,5 @@ jobs:
       - name: Build
         run: |
           chmod +x mvnw
+          rm -rf src/main/frontend/node_modules
           ./mvnw -B clean package -DskipTests
