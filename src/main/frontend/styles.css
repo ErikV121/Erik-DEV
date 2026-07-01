@@ -1,34 +1,39 @@
-@tailwind base;
+﻿@tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
     html {
-        @apply text-[20px] leading-relaxed;
+        @apply text-base leading-relaxed;
+        scroll-behavior: smooth;
     }
+
     body {
-        @apply font-serif text-gray-900 bg-[#fdfdfd] hyphens-auto antialiased;
+        @apply font-sans antialiased bg-surface text-ink;
+        letter-spacing: -0.006em;
     }
+
+    h1, h2, h3, h4 {
+        @apply font-display font-semibold tracking-tight leading-tight m-0;
+        letter-spacing: -0.02em;
+    }
+
     a {
-        @apply text-gray-900 hover:underline;
+        @apply text-inherit no-underline;
     }
-    a:visited {
-        @apply text-gray-900;
+
+    ::selection {
+        background: rgba(17, 17, 17, 0.1);
+        color: #111111;
     }
 }
 
-summary {
-    @apply cursor-pointer font-bold select-none hover:underline;
-}
+@layer utilities {
+    .text-balance {
+        text-wrap: balance;
+    }
 
-details[open] summary {
-    @apply mb-2;
-}
-
-.zoomable-image {
-    @apply transition-transform duration-300 ease-in-out cursor-zoom-in;
-}
-
-.zoomable-image:hover {
-    @apply scale-[3] z-50 shadow-2xl;
+    .text-pretty {
+        text-wrap: pretty;
+    }
 }

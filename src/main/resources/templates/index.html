@@ -1,515 +1,243 @@
-<! DOCTYPE html>
-<html lang="en" xmlns: th="http://www.thymeleaf.org">
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Erik Dev </title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" th:href="@{/main.css}" href="/main.css">
-    <link rel="stylesheet" th:href="@{/custom.css}" href="/custom.css">
+    <title>Erik Vasquez — Software Engineer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" th:href="@{/main.css}" href="/main.css"/>
+    <link rel="stylesheet" th:href="@{/custom.css}" href="/custom.css"/>
 </head>
+<body>
 
-<body class="max-w-[60em] mx-auto px-6 py-12 md:px-12 md:py-12">
-
-<nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-100 mb-8">
-    <div class="mx-auto max-w-5xl px-4 py-3 flex items-center justify-between">
-        <a th:href="@{/}" href="/" aria-label="Go to home" class="flex items-center gap-3">
-            <img th:src="@{/Erik_DEV.svg}" src="/Erik_DEV.svg" alt="Erik DEV"
-                 class="w-16 h-16 sm:w-20 sm:h-20 hover:opacity-90 transition-opacity"/>
+<!-- NAV -->
+<header class="nav">
+    <div class="nav-inner">
+        <a class="brand" th:href="@{/}" href="/" aria-label="Home">
+            <img th:src="@{/Erik_DEV.svg}" src="/Erik_DEV.svg" alt="Erik DEV" onerror="this.style.display='none'"/>
         </a>
-
-        <button id="menuBtn" type="button"
-                class="md:hidden inline-flex items-center justify-center rounded-md border border-gray-200 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50"
-                aria-controls="mobileMenu" aria-expanded="false">
-            <span class="sr-only">Open menu</span>
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                      d="M4 6h16M4 12h16M4 18h16"></path>
-            </svg>
-        </button>
-
-        <div class="hidden md:flex items-center space-x-6 text-sm font-medium text-gray-600">
-            <a href="#education" class="hover:text-black transition-colors">Education</a>
-            <a href="#projects" class="hover:text-black transition-colors">Projects</a>
-            <a href="#reading" class="hover:text-black transition-colors">Reading</a>
-            <a href="#contact" class="hover:text-black transition-colors">Contact</a>
-            <a th:href="@{/other}" href="/other" class="hover:text-black transition-colors">More</a>
+        <nav class="nav-links" id="navLinks">
+            <a href="#projects">Projects</a>
+            <a href="#education">Education</a>
+            <a href="#reading">Reading</a>
+            <a href="#contact">Contact</a>
+            <a th:href="@{/other}" href="/other">More</a>
+        </nav>
+        <div class="nav-cta">
+            <a class="btn btn-dark btn-sm desktop-cta" href="#contact">Contact me</a>
+            <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu"><span></span></button>
         </div>
     </div>
+</header>
 
-    <div id="mobileMenu" class="md:hidden hidden px-4 pb-4">
-        <div class="flex flex-col gap-2 text-sm font-medium text-gray-700">
-            <a href="#education" class="py-2 border-t border-gray-100 hover:text-black">Education</a>
-            <a href="#projects" class="py-2 border-t border-gray-100 hover:text-black">Projects</a>
-            <a href="#reading" class="py-2 border-t border-gray-100 hover:text-black">Reading</a>
-            <a href="#contact" class="py-2 border-t border-gray-100 hover:text-black">Contact</a>
-            <a th:href="@{/other}" href="/other" class="py-2 border-t border-gray-100 hover:text-black">More</a>
+<main id="top">
+
+<!-- HERO -->
+<section class="hero section">
+    <div class="hero-grid">
+        <div class="hero-copy reveal">
+            <span class="eyebrow">Full-Stack Developer</span>
+            <h1>Erik Vasquez</h1>
+            <p class="lede">I build software in the <strong>Java &amp; Spring Boot</strong> ecosystem such as real-time systems, AI-backed tools, and the backend plumbing that has to actually run in production.</p>
+            <p class="lede">Right now I'm working on <strong>Newsient</strong>, an event-intelligence platform that turns fast-moving news into a connected Neo4j knowledge graph.</p>
+            <div class="hero-actions">
+                <a class="btn btn-primary" href="#projects">View projects</a>
+                <a class="btn btn-ghost" href="#contact">Get in touch</a>
+            </div>
+        </div>
+        <div class="hero-photo reveal">
+            <img th:src="@{/Erik_Image.png}" src="/Erik_Image.png" alt="Erik Vasquez"/>
         </div>
     </div>
-</nav>
+</section>
 
-<p class="mt-6 mb-16 leading-relaxed text-gray-800">
-    Hello, I am Erik Vasquez, a Fullstack Engineer specializing in the Java and Spring Boot ecosystem.
-    I build scalable systems ranging from monolithic applications to distributed architectures.
-</p>
-
-<h2 id="education" class="text-2xl font-bold mt-16 mb-6 scroll-mt-24">Education</h2>
-<div class="flex justify-between items-baseline">
-    <p class="font-bold text-lg">Kennesaw State University</p>
-    <p class="text-sm text-gray-600">Aug 2023 - Dec 2025</p>
-</div>
-<p>B.S. in Computer Science</p>
-<p class="text-gray-600 italic text-[0.9em] mt-1">
-    Relevant Coursework: Data Structures, Database Systems, Algorithm Analysis, Parallel and Distributed Computing,
-    Cloud Computing, Data Communications
-</p>
-
-<div class="my-6">
-    <div class="flex justify-between items-baseline">
-        <p class="font-bold text-lg">Dalton State College</p>
-        <p class="text-sm text-gray-600">Aug 2020 - May 2023</p>
+<!-- TECH LOGO CAROUSEL -->
+<div class="logos">
+    <div class="logos-inner">
+        <span class="logos-label">Tools I build with</span>
+        <div class="logos-row" id="logosRow" role="region" aria-roledescription="carousel" aria-label="Tools I build with"></div>
     </div>
-    <p>A.S. in Science</p>
 </div>
 
-<h2 id="projects" class="text-2xl font-bold mt-16 mb-6 scroll-mt-24">Featured Projects</h2>
-
-<h3 class="text-lg font-semibold mt-2 mb-4">Personal Projects</h3>
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-
-    <div class="project-wrapper">
-        <div class="project-card flex flex-col">
-            <div class="project-card-media">
-                <a href="https://github.com/ErikV121/network-monitoring-system" target="_blank" rel="noreferrer">
-                    <img src="https://gh-card.dev/repos/ErikV121/network-monitoring-system.svg"
-                         alt="Network Monitoring System">
-                </a>
+<!-- PROJECTS -->
+<section class="sec" id="projects">
+    <div class="section">
+        <div class="sec-head reveal">
+            <div>
+                <p class="eyebrow">Featured Work</p>
+                <h2>Things I've built</h2>
+                <p class="sub">Click any card for the full breakdown — architecture, highlights, and stack.</p>
             </div>
-            <button type="button"
-                    class="project-toggle self-center inline-flex items-center gap-2 mt-2 rounded-md border border-gray-200 hover:bg-gray-50"
-                    onclick="toggleProject('network')">
-                <span class="text-[0.72rem] font-medium text-gray-700">View Details</span>
-                <svg id="arrow-network" class="expand-arrow w-3 h-3 text-gray-500" fill="none" stroke="currentColor"
-                     viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                </svg>
-            </button>
+            <div class="filterbar" id="filterBar">
+                <button type="button" class="active" data-filter="all">All</button>
+                <button type="button" data-filter="personal">Personal</button>
+                <button type="button" data-filter="group">Group</button>
+            </div>
         </div>
-
-        <div id="details-network" class="project-details rounded-lg">
-            <h3 class="text-lg font-bold mb-2">Network Monitoring System</h3>
-            <p class="text-gray-700 mb-3 text-sm">
-                A real-time network monitoring dashboard that captures network activity and streams live metrics to the
-                UI.
-                Tracks upload/download throughput and packet loss using Pcap4J and WebSockets.
-            </p>
-            <p class="text-gray-600 italic text-xs mb-3">
-                Tech: Java 17, Spring Boot, WebSockets, Pcap4J, HTML, CSS, Javascript, Chart.js
-            </p>
-            <p class="font-semibold text-sm mb-1">Highlights:</p>
-            <ul class="list-disc pl-5 mb-3 text-gray-700 text-sm space-y-1">
-                <li>Live dashboard with real-time charts</li>
-                <li>WebSocket-based packet streaming</li>
-                <li>Simple Connect/Play/Pause flow</li>
-            </ul>
-            <a href="https://github.com/ErikV121/network-monitoring-system" target="_blank" rel="noreferrer"
-               class="inline-flex items-center text-blue-600 hover:text-blue-800 font-medium text-sm">
-                View on GitHub →
-            </a>
-        </div>
+        <div class="bento reveal" id="projGrid"></div>
     </div>
+</section>
 
-    <div class="project-wrapper">
-        <div class="project-card flex flex-col">
-            <div class="project-card-media">
-                <a href="https://github.com/ErikV121/Erik-DEV" target="_blank" rel="noreferrer">
-                    <img src="https://gh-card.dev/repos/ErikV121/Erik-DEV.svg" alt="Erik-DEV Portfolio">
-                </a>
+<!-- EDUCATION -->
+<section class="sec tint" id="education">
+    <div class="section">
+        <div class="sec-head reveal">
+            <div>
+                <p class="eyebrow">Education</p>
+                <h2>Where I learned to build</h2>
             </div>
-            <button type="button"
-                    class="project-toggle self-center inline-flex items-center gap-2 mt-2 rounded-md border border-gray-200 hover:bg-gray-50"
-                    onclick="toggleProject('erikdev')">
-                <span class="text-[0.72rem] font-medium text-gray-700">View Details</span>
-                <svg id="arrow-erikdev" class="expand-arrow w-3 h-3 text-gray-500" fill="none" stroke="currentColor"
-                     viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                </svg>
-            </button>
         </div>
-
-        <div id="details-erikdev" class="project-details rounded-lg">
-            <h3 class="text-lg font-bold mb-2">Erik-DEV (Portfolio Website)</h3>
-            <p class="text-gray-700 mb-3 text-sm">
-                The codebase for this portfolio site. Built as a clean, single-page experience with Spring Boot +
-                Thymeleaf.
-            </p>
-            <p class="text-gray-600 italic text-xs mb-3">
-                Tech: Java, Spring Boot, Thymeleaf, Tailwind CSS, HTML, JavaScript
-            </p>
-            <p class="font-semibold text-sm mb-1">Highlights: </p>
-            <ul class="list-disc pl-5 mb-3 text-gray-700 text-sm space-y-1">
-                <li>Clean navigation and fast scanning</li>
-                <li>Expandable project cards</li>
-                <li>Easy to extend via Spring MVC</li>
-            </ul>
-            <a href="https://github.com/ErikV121/Erik-DEV" target="_blank" rel="noreferrer"
-               class="inline-flex items-center text-blue-600 hover:text-blue-800 font-medium text-sm">
-                View on GitHub →
-            </a>
-        </div>
-    </div>
-
-    <div class="project-wrapper">
-        <div class="project-card flex flex-col">
-            <div class="project-card-media">
-                <a href="https://github.com/ErikV121/MicroBoot" target="_blank" rel="noreferrer">
-                    <img src="https://gh-card.dev/repos/ErikV121/MicroBoot.svg" alt="MicroBoot Generator">
-                </a>
-            </div>
-            <button type="button"
-                    class="project-toggle self-center inline-flex items-center gap-2 mt-2 rounded-md border border-gray-200 hover:bg-gray-50"
-                    onclick="toggleProject('microboot')">
-                <span class="text-[0.72rem] font-medium text-gray-700">View Details</span>
-                <svg id="arrow-microboot" class="expand-arrow w-3 h-3 text-gray-500" fill="none" stroke="currentColor"
-                     viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                </svg>
-            </button>
-        </div>
-
-        <div id="details-microboot" class="project-details rounded-lg">
-            <div class="details-stack">
-                <img th:src="@{/MicroBoot.png}" src="/MicroBoot.png" alt="MicroBoot Generator"
-                     class="w-full max-w-xl mx-auto h-auto rounded-lg border border-gray-200 zoomable-image">
-                <div>
-                    <h3 class="text-lg font-bold">MicroBoot Generator</h3>
-                    <p class="text-gray-700 text-sm mt-2">
-                        A Spring Boot generator creating production-ready microservice architectures with custom
-                        boilerplate for infrastructure and business services.
-                    </p>
+        <div class="timeline reveal">
+            <div class="edu-card">
+                <div class="edu-top">
+                    <div>
+                        <h3>Kennesaw State University</h3>
+                        <p class="degree">B.S. Computer Science</p>
+                    </div>
+                    <span class="date">Aug 2023 — Dec 2025</span>
                 </div>
-
-                <p class="text-gray-700 text-sm">
-                    <strong>Performance:</strong> Refactored from 500MB+ memory loading to 8KB streaming chunks.
-                </p>
-
-                <div>
-                    <p class="font-semibold text-sm mb-1">Features:</p>
-                    <ul class="list-disc pl-5 text-gray-700 text-sm space-y-1">
-                        <li>Infrastructure Gen (Gateway, Eureka, Config)</li>
-                        <li>Docker Configs (Keycloak, Postgres, Grafana)</li>
-                    </ul>
+                <p class="blurb">Focused on systems, databases, algorithms, cloud, and distributed computing.</p>
+                <div class="edu-badges">
+                    <span class="badge">Algorithms</span>
+                    <span class="badge">Databases</span>
+                    <span class="badge">Cloud</span>
+                    <span class="badge">Distributed Systems</span>
                 </div>
-
-                <p class="text-gray-600 italic text-xs">
-                    Tech: Java (NIO API), Spring Boot, Spring Cloud, Keycloak, Docker, HTML, CSS, JavaScript
-                </p>
-
-                <a href="https://github.com/ErikV121/MicroBoot" target="_blank" rel="noreferrer"
-                   class="inline-flex items-center text-blue-600 hover:text-blue-800 font-medium text-sm">
-                    View on GitHub →
-                </a>
-            </div>
-        </div>
-    </div>
-
-    <div class="project-wrapper">
-        <div class="project-card flex flex-col">
-            <div class="project-card-media">
-                <a href="https://github.com/ErikV121/Distributed-Matrix-Multiplication-Using-Strassen-Algorithm"
-                   target="_blank" rel="noreferrer">
-                    <img src="https://gh-card.dev/repos/ErikV121/Distributed-Matrix-Multiplication-Using-Strassen-Algorithm.svg"
-                         alt="Distributed Matrix Multiplication">
-                </a>
-            </div>
-            <button type="button"
-                    class="project-toggle self-center inline-flex items-center gap-2 mt-2 rounded-md border border-gray-200 hover:bg-gray-50"
-                    onclick="toggleProject('matrix')">
-                <span class="text-[0.72rem] font-medium text-gray-700">View Details</span>
-                <svg id="arrow-matrix" class="expand-arrow w-3 h-3 text-gray-500" fill="none" stroke="currentColor"
-                     viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                </svg>
-            </button>
-        </div>
-
-        <div id="details-matrix" class="project-details rounded-lg">
-            <div class="details-stack">
-                <img th:src="@{/DistributedMatrix.png}" src="/DistributedMatrix.png"
-                     alt="Distributed Matrix Multiplication"
-                     class="w-full max-w-xl mx-auto h-auto rounded-lg border border-gray-200 zoomable-image">
-
-                <div>
-                    <h3 class="text-lg font-bold">Distributed Matrix Multiplication</h3>
-                    <p class="text-gray-700 text-sm mt-2">
-                        Implementation of Strassen's algorithm for matrix multiplication across distributed systems.
-                        V2 provides dynamic workload allocation based on available worker nodes.
-                    </p>
-                </div>
-
-                <p class="text-gray-600 italic text-xs">
-                    Tech: Java, NIO/IO API, Socket Programming, Multithreading, Maven, Log4J
-                </p>
-
-                <a href="https://github.com/ErikV121/Distributed-Matrix-Multiplication-Using-Strassen-Algorithm"
-                   target="_blank" rel="noreferrer"
-                   class="inline-flex items-center text-blue-600 hover:text-blue-800 font-medium text-sm">
-                    View on GitHub →
-                </a>
-            </div>
-        </div>
-    </div>
-
-    <div class="project-wrapper">
-        <div class="project-card flex flex-col">
-            <div class="project-card-media">
-                <a href="https://github.com/ErikV121/Simple-Blog-App" target="_blank" rel="noreferrer">
-                    <img src="https://gh-card.dev/repos/ErikV121/Simple-Blog-App.svg" alt="Simple Blog App">
-                </a>
-            </div>
-            <button type="button"
-                    class="project-toggle self-center inline-flex items-center gap-2 mt-2 rounded-md border border-gray-200 hover:bg-gray-50"
-                    onclick="toggleProject('blog')">
-                <span class="text-[0.72rem] font-medium text-gray-700">View Details</span>
-                <svg id="arrow-blog" class="expand-arrow w-3 h-3 text-gray-500" fill="none" stroke="currentColor"
-                     viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                </svg>
-            </button>
-        </div>
-
-        <div id="details-blog" class="project-details rounded-lg">
-            <h3 class="text-lg font-bold mb-2">Simple Blog App</h3>
-            <p class="text-gray-700 mb-3 text-sm">
-                Full-stack blog platform with Keycloak authentication (OAuth2/OpenID Connect), complete blog post
-                management, and integrated commenting system.
-            </p>
-            <p class="text-gray-700 mb-3 text-sm">
-                <strong>Features:</strong> CRUD operations, OAuth2 security, and responsive Bootstrap 5 UI.
-            </p>
-            <p class="text-gray-600 italic text-xs mb-3">
-                Tech: Spring Boot, Keycloak, Thymeleaf, JPA, MySQL, Docker, Spring Security, Bootstrap 5, HTML, CSS
-            </p>
-            <a href="https://github.com/ErikV121/Simple-Blog-App" target="_blank" rel="noreferrer"
-               class="inline-flex items-center text-blue-600 hover:text-blue-800 font-medium text-sm">
-                View on GitHub →
-            </a>
-        </div>
-    </div>
-
-</div>
-
-<h3 class="text-lg font-semibold mt-8 mb-4">Group Projects</h3>
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-
-    <div class="project-wrapper">
-        <div class="project-card flex flex-col">
-            <div class="project-card-media">
-                <a href="https://github.com/YetronLives/StudentLink" target="_blank" rel="noreferrer">
-                    <img src="https://gh-card.dev/repos/YetronLives/StudentLink.svg" alt="StudentLink">
-                </a>
-            </div>
-            <button type="button"
-                    class="project-toggle self-center inline-flex items-center gap-2 mt-2 rounded-md border border-gray-200 hover: bg-gray-50"
-                    onclick="toggleProject('studentlink')">
-                <span class="text-[0.72rem] font-medium text-gray-700">View Details</span>
-                <svg id="arrow-studentlink" class="expand-arrow w-3 h-3 text-gray-500" fill="none" stroke="currentColor"
-                     viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                </svg>
-            </button>
-        </div>
-
-        <div id="details-studentlink" class="project-details rounded-lg">
-            <h3 class="text-lg font-bold mb-2">StudentLink</h3>
-            <p class="text-gray-700 mb-3 text-sm">
-                A collaborative Cloud based platform designed to help students organize, manage, and showcase their academic and
-                personal projects in one place.
-            </p>
-            <p class="text-gray-600 italic text-xs mb-2">
-                Tech: Next.js, HTML, CSS, JavaScript
-            </p>
-            <p class="text-gray-600 italic text-xs mb-3">
-                Cloud: AWS (S3, Lambda, IAM, API Gateway, DynamoDB, Amplify)
-            </p>
-            <a href="https://github.com/YetronLives/StudentLink" target="_blank" rel="noreferrer"
-               class="inline-flex items-center text-blue-600 hover:text-blue-800 font-medium text-sm">
-                View on GitHub →
-            </a>
-        </div>
-    </div>
-
-    <div class="project-wrapper">
-        <div class="project-card flex flex-col">
-            <div class="project-card-media">
-                <a href="https://github.com/KSU-LCP/LCP" target="_blank" rel="noreferrer">
-                    <img src="https://gh-card.dev/repos/KSU-LCP/LCP.svg" alt="LCP">
-                </a>
-            </div>
-            <button type="button"
-                    class="project-toggle self-center inline-flex items-center gap-2 mt-2 rounded-md border border-gray-200 hover:bg-gray-50"
-                    onclick="toggleProject('lcp')">
-                <span class="text-[0.72rem] font-medium text-gray-700">View Details</span>
-                <svg id="arrow-lcp" class="expand-arrow w-3 h-3 text-gray-500" fill="none" stroke="currentColor"
-                     viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                </svg>
-            </button>
-        </div>
-
-        <div id="details-lcp" class="project-details rounded-lg">
-            <h3 class="text-lg font-bold mb-2">LCP (League Coaching Platform)</h3>
-            <p class="text-gray-700 mb-3 text-sm">
-                A modern web app that helps League of Legends players improve by letting them search a Riot account,
-                view match history and performance dashboards, and receive coaching insights based on recent games.
-            </p>
-            <p class="text-gray-600 italic text-xs mb-3">
-                Tech: React/Next.js, Supabase, TailwindCSS, TypeScript, PostgreSQL, Riot API
-            </p>
-            <a href="https://github.com/KSU-LCP/LCP" target="_blank" rel="noreferrer"
-               class="inline-flex items-center text-blue-600 hover:text-blue-800 font-medium text-sm">
-                View on GitHub →
-            </a>
-        </div>
-    </div>
-
-    <div class="project-wrapper">
-        <div class="project-card flex flex-col">
-            <div class="project-card-media p-4 flex items-center justify-center border border-gray-200 rounded-md bg-gray-50">
-                <div class="text-center">
-                    <p class="font-semibold text-gray-900 text-sm mb-1">Chess Master Scheduling System</p>
-                    <p class="text-xs text-gray-500">(repo N\A)</p>
+                <div class="acc">
+                    <button class="acc-btn" type="button" aria-expanded="false" data-acc>
+                        View coursework
+                        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="acc-panel">
+                        <div class="acc-panel-inner">
+                            <span class="course">Data Structures</span>
+                            <span class="course">Database Systems</span>
+                            <span class="course">Algorithm Analysis</span>
+                            <span class="course">Parallel &amp; Distributed Computing</span>
+                            <span class="course">Cloud Computing</span>
+                            <span class="course">Data Communications</span>
+                        </div>
+                    </div>
                 </div>
             </div>
-            <button type="button"
-                    class="project-toggle self-center inline-flex items-center gap-2 mt-2 rounded-md border border-gray-200 hover:bg-gray-50"
-                    onclick="toggleProject('chess')">
-                <span class="text-[0.72rem] font-medium text-gray-700">View Details</span>
-                <svg id="arrow-chess" class="expand-arrow w-3 h-3 text-gray-500" fill="none" stroke="currentColor"
-                     viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                </svg>
-            </button>
-        </div>
-
-        <div id="details-chess" class="project-details rounded-lg">
-            <h3 class="text-lg font-bold mb-2">Chess Master Scheduling System</h3>
-            <p class="text-gray-700 mb-3 text-sm">
-                Team-built scheduling and workflow system coordinating match schedules and participant availability.
-            </p>
-
-            <p class="text-gray-600 italic text-xs mb-3">
-                Tech: Java 8, Java FX, Scene Builder, CSS
-            </p>
-
-            <p class="text-gray-600 italic text-xs">
-                Note: Repository unavailable, but happy to discuss architecture
-            </p>
+            <div class="edu-card">
+                <div class="edu-top">
+                    <div>
+                        <h3>Dalton State College</h3>
+                        <p class="degree">Associate in Science</p>
+                    </div>
+                    <span class="date">Aug 2020 — May 2023</span>
+                </div>
+                <p class="blurb">Built the academic foundation before transferring into CS.</p>
+            </div>
         </div>
     </div>
+</section>
 
+<!-- READING -->
+<section class="sec" id="reading">
+    <div class="section">
+        <div class="sec-head reveal">
+            <div>
+                <p class="eyebrow">Reading Shelf</p>
+                <h2>Books that shaped how I think</h2>
+                <p class="sub">Hover a book for my full take.</p>
+            </div>
+        </div>
+        <div class="shelf reveal">
+            <article class="book" tabindex="0">
+                <div class="cover"><img th:src="@{/effective_java.jpeg}" src="/effective_java.jpeg" alt="Effective Java"/></div>
+                <div class="meta">
+                    <span class="why">Best practices</span>
+                    <h3>Effective Java</h3>
+                    <span class="author">Joshua Bloch</span>
+                    <p class="reveal-hint">hover for my take →</p>
+                    <p class="take">A guide to Java best practices. Covers a lot I don't hit day to day but love to refer back to. 10/10 for all Java developers.</p>
+                </div>
+            </article>
+            <article class="book" tabindex="0">
+                <div class="cover"><img th:src="@{/Java_Conccurency.jpg}" src="/Java_Conccurency.jpg" alt="Java Concurrency in Practice"/></div>
+                <div class="meta">
+                    <span class="why">Thread-safety</span>
+                    <h3>Java Concurrency in Practice</h3>
+                    <span class="author">Brian Goetz</span>
+                    <p class="reveal-hint">hover for my take →</p>
+                    <p class="take">Essential for writing thread-safe Java. Covers the Java Memory Model, concurrent collections, and best practices for parallel programming.</p>
+                </div>
+            </article>
+            <article class="book" tabindex="0">
+                <div class="cover"><img th:src="@{/Distributed_Computed.jpg}" src="/Distributed_Computed.jpg" alt="Distributed Computing"/></div>
+                <div class="meta">
+                    <span class="why">Systems thinking</span>
+                    <h3>Distributed Computing</h3>
+                    <span class="author">M. L. Liu</span>
+                    <p class="reveal-hint">hover for my take →</p>
+                    <p class="take">An introduction to distributed computing concepts, systems architecture, and real-world applications. 10/10 for anyone learning distributed systems.</p>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec tint" id="contact">
+    <div class="section contact-grid">
+        <div class="contact-left reveal">
+            <p class="eyebrow">Get in touch</p>
+            <p class="big">Want to build something or talk systems?</p>
+            <p>I'm open to software roles, manufacturing-tech projects, and backend / distributed systems work.</p>
+            <div class="contact-socials">
+                <a class="btn btn-ghost" href="http://www.linkedin.com/in/erik-vasquez-57b1a4133" target="_blank" rel="noopener">LinkedIn</a>
+                <a class="btn btn-ghost" href="https://github.com/ErikV121" target="_blank" rel="noopener">GitHub</a>
+            </div>
+        </div>
+        <form class="form reveal" action="/sendMail" method="POST" id="contactForm" novalidate>
+            <div th:if="${message}" th:classappend="${message.contains('Successfully')} ? 'msg-success' : 'msg-error'">
+                <p th:text="${message}"></p>
+            </div>
+            <div class="field" id="f-email">
+                <label for="sender">Email</label>
+                <input type="email" id="sender" name="sender" placeholder="you@example.com"/>
+                <div class="err">Please enter a valid email.</div>
+            </div>
+            <div class="field" id="f-subject">
+                <label for="subject">Subject</label>
+                <input type="text" id="subject" name="subject" placeholder="What's this about?"/>
+                <div class="err">Add a short subject.</div>
+            </div>
+            <div class="field" id="f-message">
+                <label for="body">Message</label>
+                <textarea id="body" name="body" placeholder="Tell me a little about it…"></textarea>
+                <div class="err">Your message looks empty.</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:14px;">
+                <button type="submit" class="btn btn-primary">Send message</button>
+                <div class="form-success" id="formSuccess"><span class="live-dot"></span> Thanks — I'll get back to you soon.</div>
+            </div>
+        </form>
+    </div>
+</section>
+
+</main>
+
+<footer class="footer">
+    <div class="footer-inner">
+        <span class="muted">© 2026 Erik Vasquez · ErikDEV</span>
+        <div class="footer-links">
+            <a href="#projects">Projects</a>
+            <a href="https://github.com/ErikV121" target="_blank" rel="noopener">GitHub</a>
+            <a href="http://www.linkedin.com/in/erik-vasquez-57b1a4133" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+    </div>
+</footer>
+
+<!-- PROJECT MODAL -->
+<div class="overlay" id="overlay">
+    <div class="modal" id="modal" role="dialog" aria-modal="true"></div>
 </div>
 
-<h2 id="reading" class="text-2xl font-bold mt-16 mb-6 scroll-mt-24">Reading</h2>
-
-<details class="my-4 py-2">
-    <summary><em>Effective Java</em> by Joshua Bloch</summary>
-    <div class="ml-6 mt-2">
-        <div class="overflow-visible my-4">
-            <img th:src="@{/effective_java.jpeg}" src="/effective_java. jpeg"
-                 alt="Effective Java"
-                 class="max-w-[200px] border border-gray-200 zoomable-image">
-        </div>
-        <p class="my-4">
-            A guide to Java programming best practices.
-            Honestly covers a lot of topics that I may not come across day to day but are very useful to refer to.
-            10/10 recommend to all Java developer but to a certain extent.
-        </p>
-    </div>
-</details>
-
-<details class="my-4 py-2">
-    <summary><em>Distributed Computing: Principles and Applications</em> by M. L. Liu</summary>
-    <div class="ml-6 mt-2">
-        <div class="overflow-visible my-4">
-            <img th:src="@{/Distributed_Computed.jpg}"
-                 alt="Distributed Computing"
-                 class="max-w-[200px] border border-gray-200 zoomable-image">
-        </div>
-        <p class="my-4">
-            Provides an introduction to distributed computing concepts, distributed systems architecture, and real-world
-            applications.
-            10/10 for anyone learning distributed systems.
-            This book was what sparked my interest more into distributed systems.
-        </p>
-    </div>
-</details>
-
-<details class="my-4 py-2">
-    <summary><em>Java Concurrency in Practice</em> by Brian Goetz</summary>
-    <div class="ml-6 mt-2">
-        <div class="overflow-visible my-4">
-            <img th:src="@{/Java_Conccurency.jpg}"
-                 alt="Java Concurrency in Practice"
-                 class="max-w-[200px] border border-gray-200 zoomable-image">
-        </div>
-        <p class="my-4">
-            The essential guide to writing thread-safe Java programs. Covers the Java Memory Model, concurrent
-            collections,
-            and best practices for parallel programming.
-        </p>
-    </div>
-</details>
-
-<h2 id="contact" class="text-2xl font-bold mt-16 mb-6 scroll-mt-24">Contact</h2>
-
-<p class="my-4">
-    I'm always interested in hearing about new projects and opportunities. Feel free to reach out using the form below.
-</p>
-
-<div th:if="${message}" class="my-4 p-4 rounded border"
-     th:classappend="${message. contains('Successfully')} ? 'bg-green-50 border-green-300 text-green-800' : 'bg-red-50 border-red-300 text-red-800'">
-    <p th:text="${message}"></p>
-</div>
-
-<form action="/sendMail" method="POST" class="my-6 space-y-4">
-    <div>
-        <label for="sender" class="block font-bold mb-1">Email Address</label>
-        <input type="email" id="sender" name="sender" required placeholder="your.email@example.com"
-               class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-gray-400 focus:border-transparent">
-    </div>
-
-    <div>
-        <label for="subject" class="block font-bold mb-1">Subject</label>
-        <input type="text" id="subject" name="subject" required placeholder="Project inquiry, collaboration, etc."
-               class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-gray-400 focus: border-transparent">
-    </div>
-
-    <div>
-        <label for="body" class="block font-bold mb-1">Message</label>
-        <textarea id="body" name="body" required rows="6" placeholder="Your message here..."
-                  class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-gray-400 focus: border-transparent resize-y"></textarea>
-    </div>
-
-    <div class="text-right">
-        <button type="submit"
-                class="px-6 py-2 bg-gray-900 text-white font-bold rounded hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-offset-2 transition-colors">
-            Send Message
-        </button>
-    </div>
-</form>
-
-<hr class="my-8">
-
-<p class="text-center text-sm text-gray-600">
-    © 2025 Erik DEV. All rights reserved.
-</p>
-
-<div id="imageOverlay" class="image-overlay" onclick="closeImageOverlay()">
-    <button type="button" class="overlay-close" aria-label="Close image">×</button>
-    <img id="overlayImage" src="" alt="Zoomed image">
-</div>
-
-<script th:src="@{/script.js}"></script>
+<script th:src="@{/script.js}" src="/script.js"></script>
 </body>
 </html>

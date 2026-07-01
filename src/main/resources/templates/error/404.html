@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Page not found — Erik Vasquez</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" th:href="@{/main.css}" href="/main.css"/>
+    <link rel="stylesheet" th:href="@{/custom.css}" href="/custom.css"/>
+</head>
+<body>
+
+<header class="nav">
+    <div class="nav-inner">
+        <a class="brand" th:href="@{/}" href="/" aria-label="Home">
+            <img th:src="@{/Erik_DEV.svg}" src="/Erik_DEV.svg" alt="Erik DEV" onerror="this.style.display='none'"/>
+        </a>
+        <nav class="nav-links">
+            <a th:href="@{/#projects}" href="/#projects">Projects</a>
+            <a th:href="@{/#education}" href="/#education">Education</a>
+            <a th:href="@{/#reading}" href="/#reading">Reading</a>
+            <a th:href="@{/#contact}" href="/#contact">Contact</a>
+            <a th:href="@{/other}" href="/other">More</a>
+        </nav>
+        <div class="nav-cta">
+            <a class="btn btn-dark btn-sm desktop-cta" th:href="@{/#contact}" href="/#contact">Contact me</a>
+        </div>
+    </div>
+</header>
+
+<main class="section error-page">
+    <div class="error-inner reveal in">
+        <p class="eyebrow">404</p>
+        <h1>Page not found</h1>
+        <p class="lede">That link doesn’t go anywhere on this site. Head back home or jump to a section below.</p>
+        <div class="hero-actions">
+            <a class="btn btn-primary" th:href="@{/}" href="/">Back to home</a>
+            <a class="btn btn-ghost" th:href="@{/#projects}" href="/#projects">View projects</a>
+        </div>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="footer-inner">
+        <span class="muted">© 2026 Erik Vasquez · ErikDEV</span>
+        <div class="footer-links">
+            <a th:href="@{/}" href="/">Home</a>
+            <a th:href="@{/#projects}" href="/#projects">Projects</a>
+            <a href="https://github.com/ErikV121" target="_blank" rel="noopener">GitHub</a>
+            <a href="http://www.linkedin.com/in/erik-vasquez-57b1a4133" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>
