@@ -14,7 +14,7 @@
 
     var PROJECTS = [
         {
-            id: 'newsient', name: 'Newsient', type: 'personal', status: 'live',
+            id: 'newsient', name: 'Newsient', type: 'personal', status: 'offline',
             purpose: 'AI event-intelligence graph that ingests breaking news, enriches it with AI, and maps relationships in a Neo4j knowledge graph.',
             tags: ['Java', 'Neo4j', 'RabbitMQ', 'Spring AI'],
             highlights: [
@@ -23,7 +23,7 @@
                 'Exposed graph query APIs for search, related-event traversal, and recent summaries.'
             ],
             stack: ['Java 25', 'Spring Boot 4.0', 'Spring AI', 'RabbitMQ', 'Neo4j', 'PostgreSQL', 'Docker Compose', 'Jenkins'],
-            live: 'https://newsient.app', repo: 'https://github.com/ErikV121/Newsient-Overview',
+            live: null, repo: 'https://github.com/ErikV121/Newsient-Overview',
             images: []
         },
         {
@@ -162,6 +162,7 @@
 
     function statusPill(p) {
         if (p.status === 'live') return '<span class="status live"><span class="live-dot"></span> Live</span>';
+        if (p.status === 'offline') return '<span class="status offline"><span class="offline-dot"></span> Offline</span>';
         if (p.status === 'archived') return '<span class="status archived">Archived</span>';
         return '<span class="status source">GitHub</span>';
     }

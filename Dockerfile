@@ -35,4 +35,4 @@ COPY --from=build /workspace/target/*.jar /app/app.jar
 USER spring:spring
 EXPOSE 8090
 
-ENTRYPOINT ["java","-XX:+UseContainerSupport","-XX:MaxRAMPercentage=75.0","-XX:InitialRAMPercentage=25.0","-XX:+UseG1GC","-XX:+UseStringDeduplication","-XX:+ExitOnOutOfMemoryError","-jar","/app/app.jar"]
+ENTRYPOINT ["java","-XX:+UseContainerSupport","-XX:MaxRAMPercentage=60.0","-XX:+UseSerialGC","-XX:TieredStopAtLevel=1","-XX:+UseStringDeduplication","-XX:+ExitOnOutOfMemoryError","-jar","/app/app.jar"]

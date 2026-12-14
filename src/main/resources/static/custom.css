@@ -513,6 +513,17 @@
     background: rgba(176,138,46,.07);
 }
 .status.source { color: var(--ink-soft); }
+.status.offline {
+    color: var(--muted);
+    border-color: var(--line);
+    background: rgba(102,102,102,.06);
+}
+.offline-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--muted);
+}
 .type-tag {
     font-family: var(--font-mono);
     font-size: 10.5px;
